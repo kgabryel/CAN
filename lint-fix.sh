@@ -1,1 +1,1 @@
-docker exec -it angular sh -c 'npx eslint src --ext .ts,.html --fix'
+docker exec -it can_angular sh -c 'npx eslint src --ext .ts,.html --fix'

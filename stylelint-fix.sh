@@ -1,1 +1,1 @@
-docker exec -it angular sh -c 'npx stylelint "src/**/*.scss" --fix'
+docker exec -it can_angular sh -c 'npx stylelint "src/**/*.scss" --fix'

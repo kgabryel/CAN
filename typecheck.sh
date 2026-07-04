@@ -1,1 +1,1 @@
-docker exec -it angular sh -c 'npx tsc --noEmit'
+docker exec -it can_angular sh -c 'npx tsc --noEmit'

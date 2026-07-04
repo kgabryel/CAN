@@ -1,1 +1,1 @@
-docker exec -it angular sh -c 'npx prettier --write .'
+docker exec -it can_angular sh -c 'npx prettier --write .'

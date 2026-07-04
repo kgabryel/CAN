@@ -1,1 +1,1 @@
-docker exec -it angular sh -c 'ng serve --host 0.0.0.0 --ssl'
+docker exec -it can_angular sh -c 'ng serve --host 0.0.0.0 --ssl'
