@@ -1,7 +1,7 @@
 services:
   angular:
     build: ./angular
-    container_name: angular
+    container_name: can_angular
     volumes:
       - ./../src/:/src
     ports:
