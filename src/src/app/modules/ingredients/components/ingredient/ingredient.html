@@ -1,0 +1,12 @@
+<div class="d-flex ingredient-row align-center pb-4 pt-4">
+  <div class="w-50 d-flex justify-flex-end">
+    <h2 class="color-white ml-2 mr-2 text-right lh-13">{{ ingredient().name }}:</h2>
+  </div>
+  <div class="w-50 d-flex gap-2 align-center">
+    <mat-form-field class="w-100">
+      <mat-label>Cena</mat-label>
+      <input matInput [formControl]="valueInput" type="number" min="0" />
+    </mat-form-field>
+    <layout-icon-button [disabled]="isUsage()" (click)="delete()">delete</layout-icon-button>
+  </div>
+</div>

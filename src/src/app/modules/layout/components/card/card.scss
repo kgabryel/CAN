@@ -1,0 +1,27 @@
+@use 'variables' as variables;
+@use 'mixins' as mixins;
+@use 'sass:color';
+
+.card {
+  background: variables.$dark-bg;
+
+  @include mixins.red-border;
+  @include mixins.clip-corner(20px);
+  @include mixins.shadow-neon-inner;
+
+  overflow: hidden;
+  position: relative;
+}
+
+.card::before {
+  background: linear-gradient(
+    120deg,
+    transparent,
+    color.change(variables.$neon-red, $alpha: 0.12),
+    transparent
+  );
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}

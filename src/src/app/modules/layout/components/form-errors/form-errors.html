@@ -1,0 +1,5 @@
+@for (errorKey of errors().keys(); track errorKey) {
+  @if (field()?.hasError(errorKey)) {
+    <mat-error class="mb-2">{{ errors().get(errorKey) }}</mat-error>
+  }
+}

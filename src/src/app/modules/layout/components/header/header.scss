@@ -1,0 +1,153 @@
+@use 'mixins' as mixins;
+@use 'variables' as variables;
+@use 'sass:color';
+
+$resources-list-width-lg: 240px;
+$resources-list-width-sm: 100px;
+
+@keyframes bg-sweep {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes glitch {
+  0%,
+  90%,
+  96%,
+  100% {
+    text-shadow: none;
+  }
+
+  92% {
+    text-shadow:
+      -3px 0 variables.$neon-red,
+      3px 0 variables.$neon-orange;
+  }
+
+  94% {
+    text-shadow:
+      3px 0 variables.$neon-red,
+      -3px 0 variables.$neon-orange;
+  }
+
+  98% {
+    text-shadow:
+      -2px 0 variables.$neon-orange,
+      2px 0 variables.$neon-red;
+  }
+}
+
+@keyframes flicker {
+  0%,
+  93%,
+  95%,
+  98%,
+  100% {
+    opacity: 1;
+  }
+
+  94% {
+    opacity: 0.7;
+  }
+
+  97% {
+    opacity: 0.5;
+  }
+}
+
+mat-toolbar {
+  animation: bg-sweep 15s ease-in-out infinite;
+  background: linear-gradient(
+    110deg,
+    color.change(variables.$neon-red, $alpha: 0),
+    color.change(variables.$neon-red, $alpha: 0),
+    color.change(variables.$neon-red, $alpha: 0.2),
+    color.change(variables.$neon-red, $alpha: 0),
+    color.change(variables.$neon-red, $alpha: 0)
+  );
+  background-size: 300% 100%;
+  height: auto;
+
+  @include mixins.red-border('bottom');
+}
+
+mat-toolbar-row {
+  height: auto;
+  padding: 0 16px 0 0;
+}
+
+.main-row {
+  padding: 0 16px 0 0;
+}
+
+.compact-row {
+  padding: 5px;
+}
+
+.header-content {
+  width: calc(100% - $resources-list-width-lg);
+}
+
+.compact-row > resources-resources-list {
+  width: calc(100% - $resources-list-width-sm);
+}
+
+.divider {
+  flex: 1 1 auto;
+}
+
+.logo-icon {
+  @include mixins.icon-size(120px);
+
+  color: variables.$neon-red;
+}
+
+mat-toolbar h1 {
+  animation: glitch 6s ease-in-out infinite;
+  font-size: clamp(1.5rem, 4.5vw, 3rem);
+  margin-left: 10px;
+  margin-top: 10px;
+
+  @include mixins.font-accent;
+}
+
+h1 > span {
+  animation: flicker 5s ease-in-out infinite;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  vertical-align: middle;
+}
+
+@media screen and (width >= #{variables.$bp-tablet}) {
+  mat-toolbar mat-toolbar-row:nth-child(2) {
+    display: none;
+  }
+
+  :host ::ng-deep .action-button mat-icon {
+    @include mixins.icon-size(90px, 90px);
+  }
+}
+
+@media screen and (width < #{variables.$bp-tablet}) {
+  .main-row > div > resources-resources-list,
+  .main-row > .logo-icon,
+  .main-row > resources-add-button {
+    display: none;
+  }
+
+  .logo-icon {
+    @include mixins.icon-size(40px);
+  }
+
+  :host ::ng-deep resources-add-button mat-icon {
+    @include mixins.icon-size(30px);
+  }
+}

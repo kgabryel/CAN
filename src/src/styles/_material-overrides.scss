@@ -1,0 +1,82 @@
+@use 'variables' as variables;
+@use 'mixins' as mixins;
+@use 'sass:color';
+
+.mat-mdc-text-field-wrapper {
+  --mdc-filled-text-field-container-color: transparent;
+  --mdc-filled-text-field-hover-state-layer-color: transparent;
+  --mdc-filled-text-field-focus-active-indicator-color: transparent;
+
+  background: variables.$dark-bg !important;
+
+  @include mixins.red-border;
+
+  border-radius: 0;
+
+  @include mixins.shadow-neon-inner;
+  @include mixins.clip-corner;
+
+  transition: none !important;
+}
+
+mat-form-field input[type='number']::-webkit-inner-spin-button,
+mat-form-field input[type='number']::-webkit-outer-spin-button {
+  appearance: none;
+}
+
+mat-form-field input[type='number'] {
+  appearance: textfield;
+}
+
+.mdc-line-ripple {
+  display: none !important;
+}
+
+.mdc-text-field {
+  border-radius: 0 !important;
+}
+
+mat-label {
+  font-size: 1.3rem;
+}
+
+.mat-mdc-text-field-wrapper mat-label {
+  color: variables.$light-red;
+  font-family: variables.$font-primary !important;
+  text-shadow: 0 0 4px variables.$neon-red-glow;
+}
+
+.mdc-text-field--focused {
+  border-color: variables.$neon-red;
+
+  @include mixins.shadow-neon-inner;
+}
+
+.mat-mdc-form-field-required-marker {
+  color: variables.$light-red;
+}
+
+.mdc-text-field--focused mat-label,
+.mdc-text-field--focused .mat-mdc-form-field-required-marker {
+  color: variables.$neon-red;
+}
+
+.mdc-text-field__input {
+  caret-color: white !important;
+  color: white !important;
+  font-family: variables.$font-primary !important;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::after {
+  border-bottom: unset;
+}
+
+.mat-mdc-dialog-surface {
+  background-color: transparent !important;
+  border-radius: unset !important;
+}
+
+.cdk-overlay-backdrop-showing {
+  backdrop-filter: blur(6px);
+  background: color.change(variables.$black, $alpha: 0.3);
+}

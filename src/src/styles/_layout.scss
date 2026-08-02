@@ -1,0 +1,150 @@
+@use 'variables' as variables;
+@use 'mixins' as mixins;
+
+// Display
+.d-flex {
+  display: flex;
+}
+
+.d-block {
+  display: block;
+}
+
+.d-grid {
+  display: grid;
+}
+
+.d-inline-block {
+  display: inline-block;
+}
+
+// Sizing
+@for $i from 1 through 4 {
+  $percent: $i * 25%;
+  .w-#{$i * 25} {
+    width: $percent;
+  }
+  .h-#{$i * 25} {
+    height: $percent;
+  }
+}
+
+.w-max-100 {
+  max-width: 100%;
+}
+
+.w-min-100 {
+  min-width: 100%;
+}
+
+.w-min-0 {
+  min-width: 0;
+}
+
+.w-auto {
+  width: auto;
+}
+
+// Spacing
+@for $i from 0 through 6 {
+  .pa-#{$i} {
+    padding: #{$i * 5px};
+  }
+
+  .pb-#{$i} {
+    padding-bottom: #{$i * 5px};
+  }
+
+  .pt-#{$i} {
+    padding-top: #{$i * 5px};
+  }
+
+  .pl-#{$i} {
+    padding-left: #{$i * 5px};
+  }
+
+  .pr-#{$i} {
+    padding-right: #{$i * 5px};
+  }
+
+  .gap-#{$i} {
+    gap: #{$i * 5px};
+  }
+
+  .mt-#{$i} {
+    margin-top: #{$i * 5px};
+  }
+
+  .ml-#{$i} {
+    margin-left: #{$i * 5px};
+  }
+
+  .mr-#{$i} {
+    margin-right: #{$i * 5px};
+  }
+
+  .mb-#{$i} {
+    margin-bottom: #{$i * 5px};
+  }
+}
+
+.mr-auto {
+  margin-right: auto;
+}
+
+// Flexbox
+.align-stretch {
+  align-items: stretch;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.justify-flex-end {
+  justify-content: end;
+}
+
+.justify-space-between {
+  justify-content: space-between;
+}
+
+// Visual
+.c-pointer {
+  cursor: pointer;
+}
+
+.color-white {
+  color: variables.$white;
+}
+
+.text-right {
+  text-align: right;
+}
+
+%lh-13 {
+  line-height: 1.3;
+}
+
+.lh-13 {
+  @extend %lh-13;
+}
+
+.neon-text {
+  @extend %lh-13;
+
+  color: variables.$neon-red;
+  text-shadow: 0 0 10px variables.$neon-red-glow;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.font-accent {
+  @include mixins.font-accent;
+}

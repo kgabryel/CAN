@@ -1,0 +1,7 @@
+@if (ingredients().length) {
+  <layout-card>
+    @for (ingredient of ingredients(); track ingredient.id) {
+      <ingredients-ingredient [ingredient]="ingredient"></ingredients-ingredient>
+    }
+  </layout-card>
+}

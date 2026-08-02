@@ -1,0 +1,48 @@
+@use '@angular/material' as mat;
+@use 'variables' as variables;
+@use 'mixins' as mixins;
+@use 'layout';
+@use 'material-overrides';
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Orbitron,
+      density: 0,
+    )
+  );
+
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at top, variables.$bg-top, variables.$black) fixed;
+  font-family: variables.$font-primary;
+  line-height: 1.5;
+  margin: 0;
+}
+
+:root {
+  font-size: clamp(13px, 2vw, 15px);
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+p {
+  font-size: 1rem;
+}

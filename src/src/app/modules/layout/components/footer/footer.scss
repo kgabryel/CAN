@@ -1,0 +1,16 @@
+@use 'variables' as variables;
+@use 'mixins' as mixins;
+
+mat-toolbar {
+  @include mixins.red-border('top');
+
+  background: variables.$dark-bg;
+  bottom: 0;
+  position: fixed;
+}
+
+@media screen and (width >= #{variables.$bp-desktop}) {
+  :host {
+    display: none;
+  }
+}

@@ -1,0 +1,24 @@
+<div class="desktop-menu-wrapper" [ngClass]="{ hidden: mobileMenu() }">
+  <div #desktopMenu class="desktop-menu c-pointer">
+    @for (resource of resources(); track resource.id) {
+      <resources-select-button
+        [resource]="resource"
+        [isActive]="resourceId() === resource.id"
+      ></resources-select-button>
+    }
+  </div>
+</div>
+
+<div [ngClass]="{ hidden: !mobileMenu() }">
+  <div class="d-inline-block">
+    <layout-text-button [matMenuTriggerFor]="menu">Zasoby</layout-text-button>
+  </div>
+  <mat-menu #menu="matMenu" class="mt-2">
+    @for (resource of resources(); track resource.id) {
+      <resources-select-button
+        [resource]="resource"
+        [isActive]="resourceId() === resource.id"
+      ></resources-select-button>
+    }
+  </mat-menu>
+</div>

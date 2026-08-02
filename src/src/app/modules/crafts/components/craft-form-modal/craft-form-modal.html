@@ -1,0 +1,21 @@
+<layout-card>
+  <h2 class="d-flex justify-flex-end">
+    <layout-icon-button [mat-dialog-close]="true">close</layout-icon-button>
+  </h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <mat-form-field class="w-100">
+      <mat-label>Nazwa</mat-label>
+      <input [formControlName]="'name'" matInput type="text" />
+    </mat-form-field>
+    <layout-form-errors [field]="form.get('name')" [errors]="errors"></layout-form-errors>
+    <mat-form-field class="w-100">
+      <mat-label>Cena sprzedaży</mat-label>
+      <input [formControlName]="'price'" matInput type="number" />
+    </mat-form-field>
+    <mat-form-field class="w-100">
+      <mat-label>Ilość {{ resource.name }}</mat-label>
+      <input [formControlName]="'resourceUsage'" matInput type="number" />
+    </mat-form-field>
+    <layout-text-button [type]="'submit'" [disabled]="form.invalid">Zapisz</layout-text-button>
+  </form>
+</layout-card>

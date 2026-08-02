@@ -1,0 +1,10 @@
+button {
+  background: transparent;
+  border: unset;
+  font-size: 1.3rem;
+}
+
+:host {
+  display: inline-block;
+  padding: 10px 5px;
+}

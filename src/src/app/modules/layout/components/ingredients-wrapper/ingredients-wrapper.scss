@@ -1,0 +1,8 @@
+:host ::ng-deep ingredients-ingredient:last-child div.ingredient-row {
+  border-bottom: unset;
+}
+
+:host ::ng-deep layout-card .card {
+  padding-bottom: 0;
+  padding-top: 0;
+}

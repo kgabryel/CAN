@@ -1,0 +1,14 @@
+<div class="pt-6 pl-6 pr-6 pb-2">
+  @if (resource(); as resource) {
+    <div id="crafts" class="d-flex align-stretch gap-4">
+      <crafts-add-button [resource]="resource" class="d-flex"></crafts-add-button>
+      <resources-edit-button [resource]="resource" class="d-flex"></resources-edit-button>
+      <resources-delete-button [resourceId]="resource.id" class="d-flex"></resources-delete-button>
+    </div>
+  }
+
+  <div class="d-grid gap-6 main-wrapper">
+    <layout-craft-wrapper [resource]="resource()"></layout-craft-wrapper>
+    <layout-ingredients-wrapper id="ingredients"></layout-ingredients-wrapper>
+  </div>
+</div>

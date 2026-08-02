@@ -1,0 +1,14 @@
+@use 'mixins' as mixins;
+@include mixins.disabled-button;
+
+button {
+  aspect-ratio: 1 / 1;
+
+  @include mixins.neon-button;
+}
+
+mat-icon {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}

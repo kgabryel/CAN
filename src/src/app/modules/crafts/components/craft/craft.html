@@ -1,0 +1,30 @@
+<div class="d-flex align-center">
+  <layout-icon-button (click)="openEditCraftModal()" class="action-button">edit</layout-icon-button>
+  <div class="ml-3 mr-auto pr-2 text-balance">
+    <h1 class="neon-text mt-0 mb-0">
+      <span>{{ craft().name }} - {{ craft().salePrice | price }}</span>
+    </h1>
+    <h2 class="color-white resource-info-desktop">{{ craft().resourceAmount }} {{ resource().name }}</h2>
+  </div>
+  <layout-icon-button (click)="deleteCraft()" class="action-button">delete</layout-icon-button>
+</div>
+<h2 class="color-white resource-info-mobile pb-3">{{ craft().resourceAmount }} {{ resource().name }}</h2>
+<div class="ingredients">
+  @for (ingredient of craft().ingredients; track ingredient.ingredient) {
+    <h2 class="color-white d-flex pb-1 text-balance align-center justify-space-between lh-13">
+      <span>
+        {{ ingredient.amount }} {{ getIngredient(ingredient.ingredient).name }}
+        {{ getIngredientPrice(ingredient.ingredient, ingredient.amount) }}
+      </span>
+      <div class="d-flex">
+        <layout-icon-button (click)="openEditModal(ingredient)" class="mr-2">edit</layout-icon-button>
+        <layout-icon-button (click)="deleteIngredient(ingredient.ingredient)">delete</layout-icon-button>
+      </div>
+    </h2>
+  }
+</div>
+<h2 class="neon-text text-balance">Koszt craftu: {{ getCost() | price }}</h2>
+<h2 class="neon-text text-balance">Potencjalny profit: {{ getProfit() | price }}</h2>
+<h2 class="neon-text text-balance">Wartość pojedynczego zasobu: {{ getUnitResourceValue() | price }}</h2>
+<h2 class="neon-text text-balance">Rentowność: {{ getROI() }}</h2>
+<layout-text-button (click)="openAddModal()">Dodaj składnik</layout-text-button>

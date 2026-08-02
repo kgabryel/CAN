@@ -1,0 +1,61 @@
+@use 'variables' as *;
+@use 'sass:color';
+
+@mixin clip-corner($size: 10px) {
+  clip-path: polygon(
+    #{$size} 0,
+    100% 0,
+    100% calc(100% - #{$size}),
+    calc(100% - #{$size}) 100%,
+    0 100%,
+    0 #{$size}
+  );
+}
+
+@mixin neon-gradient {
+  background: linear-gradient(90deg, $neon-red, $neon-orange);
+}
+
+@mixin disabled-button {
+  button:disabled {
+    background: linear-gradient(90deg, $disabled-bg-dark, $disabled-bg-light, $disabled-bg-dark);
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+  }
+}
+
+@mixin red-border($side: null) {
+  @if not $side {
+    border: 1px solid $border-red;
+  } @else {
+    border-#{$side}: 1px solid $border-red;
+  }
+}
+
+@mixin icon-size($size, $font-size: $size) {
+  font-size: $font-size;
+  height: $size;
+  line-height: 1;
+  width: $size;
+}
+
+@mixin neon-button {
+  border: none;
+  cursor: pointer;
+
+  @include clip-corner;
+  @include neon-gradient;
+}
+
+@mixin font-accent {
+  font-family: $font-accent;
+  letter-spacing: 1px;
+}
+
+@mixin shadow-neon-inner {
+  box-shadow:
+    inset 0 0 10px color.change($neon-red, $alpha: 0.12),
+    0 0 14px color.change($neon-red, $alpha: 0.6);
+}

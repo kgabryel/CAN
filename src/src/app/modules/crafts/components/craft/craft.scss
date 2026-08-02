@@ -1,0 +1,33 @@
+@use 'variables' as variables;
+@use 'mixins' as mixins;
+
+.ingredients > h2 {
+  @include mixins.red-border('bottom');
+
+  height: 50px;
+}
+
+.ingredients h2:last-child {
+  border-bottom: none;
+  padding-bottom: 10px;
+}
+
+.resource-info-mobile {
+  @include mixins.red-border('bottom');
+}
+
+@media screen and (width >= #{variables.$bp-mobile}) {
+  :host ::ng-deep .action-button mat-icon {
+    @include mixins.icon-size(90px, 60px);
+  }
+
+  .resource-info-mobile {
+    display: none;
+  }
+}
+
+@media screen and (width < #{variables.$bp-mobile}) {
+  .resource-info-desktop {
+    display: none;
+  }
+}

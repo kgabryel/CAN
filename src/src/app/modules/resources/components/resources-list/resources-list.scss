@@ -1,0 +1,56 @@
+@use 'variables' as variables;
+@use 'mixins' as mixins;
+
+.desktop-menu-wrapper {
+  max-width: 100%;
+  overflow: hidden;
+  width: 100%;
+}
+
+.desktop-menu {
+  color: variables.$black;
+  display: flex;
+  flex-wrap: nowrap;
+  font-weight: variables.$font-weight-bold;
+  max-width: 100%;
+  width: fit-content;
+}
+
+.desktop-menu,
+::ng-deep .mat-mdc-menu-panel {
+  @include mixins.neon-gradient;
+
+  border: none;
+
+  @include mixins.clip-corner;
+}
+
+::ng-deep .mat-mdc-menu-panel {
+  border-radius: unset !important;
+
+  .mat-mdc-menu-content {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  resources-select-button {
+    display: block;
+    width: calc(100% - 10px);
+
+    button {
+      text-align: center;
+      width: 100%;
+    }
+  }
+}
+
+.active {
+  background: variables.$neon-red;
+  cursor: not-allowed;
+}
+
+.hidden {
+  height: 0;
+  visibility: hidden;
+}

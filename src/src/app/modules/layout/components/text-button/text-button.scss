@@ -1,0 +1,9 @@
+@use 'mixins' as mixins;
+
+button {
+  @include mixins.neon-button;
+
+  font-size: 1.3rem;
+}
+
+@include mixins.disabled-button;
